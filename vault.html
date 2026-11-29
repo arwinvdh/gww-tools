@@ -29,7 +29,7 @@
     <div class="form">
       <div class="field"><label for="repo">Privérepo op GitHub</label><input class="inp" id="repo" placeholder="arwinvdh/locatie-data" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="field"><label for="token">Token</label><input class="inp" id="token" type="password" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-      <div class="field"><label for="pin">Pincode (minstens 6 cijfers)</label><input class="inp" id="pin" type="password" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="pin">Pincode (minstens 8 cijfers)</label><input class="inp" id="pin" type="password" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
       <div class="field"><label for="pin2">Pincode nog eens</label><input class="inp" id="pin2" type="password" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
       <p class="strength" id="strength"></p>
       <div class="row"><button class="btn primary" id="go" type="button">Versleutelen</button></div>
@@ -56,9 +56,8 @@
   var $ = function (id) { return document.getElementById(id); };
   function rate(pin) {
     if (!pin) return ['', ''];
-    if (!/^\d+$/.test(pin)) return pin.length >= 8 ? ['Sterk genoeg.', 'ok'] : ['Gebruik minstens 8 tekens, of alleen cijfers (minstens 6).', 'weak'];
-    if (pin.length < 6) return ['Te kort: minstens 6 cijfers.', 'weak'];
-    if (pin.length < 8) return ['6 of 7 cijfers zijn te raden door wie het versleutelde bestand downloadt: met een snelle grafische kaart kost 6 cijfers minuten tot een paar uur. Dat doet alleen iemand die het erop toelegt. Kies 8 cijfers of meer voor echte bescherming.', 'weak'];
+    if (!/^\d+$/.test(pin)) return pin.length >= 8 ? ['Sterk genoeg.', 'ok'] : ['Gebruik minstens 8 tekens, of alleen cijfers (minstens 8).', 'weak'];
+    if (pin.length < 8) return ['Te kort: minstens 8 cijfers.', 'weak'];
     return ['Sterk genoeg voor dit gebruik.', 'ok'];
   }
   $('pin').addEventListener('input', function () { var r = rate($('pin').value.trim()); $('strength').textContent = r[0]; $('strength').className = 'strength ' + r[1]; });
@@ -67,7 +66,7 @@
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { msg.textContent = 'Vul de reponaam in als eigenaar/naam, bijvoorbeeld arwinvdh/locatie-data.'; return; }
     if (token.length < 20) { msg.textContent = 'Plak de volledige token.'; return; }
     if (pin !== pin2) { msg.textContent = 'De twee pincodes zijn niet gelijk.'; return; }
-    if (/^\d+$/.test(pin) ? pin.length < 6 : pin.length < 8) { msg.textContent = 'De pincode is te kort.'; return; }
+    if (pin.length < 8) { msg.textContent = 'De pincode is te kort.'; return; }
     if (!(window.crypto && crypto.subtle)) { msg.textContent = 'Versleutelen kan niet in deze browser. Open deze pagina via https.'; return; }
     var b = $('go'); b.disabled = true; msg.textContent = 'Bezig met versleutelen. Dit duurt een paar seconden.';
     window.GhSync.vaultSeal(repo, token, pin).then(function (v) {

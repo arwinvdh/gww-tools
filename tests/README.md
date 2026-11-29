@@ -33,6 +33,7 @@ Staat de browser ergens anders (bijvoorbeeld in een testomgeving), zet dan `PW_C
 | `layout.test.js` | Smalle telefoons (320 en 390 px): geen zijwaartse scroll, knoppen minstens 44px, actiebalk, recente projecten |
 | `design.test.js` | Ontwerpafspraken: gedeelde onderdelen niet herdefinieerd, geen losse radius-waarden of decoratieve animaties, contrast, tikdoelen, toetsenbordfocus, geen zijwaartse scroll op zes breedtes |
 | `robuust.test.js` | Kapotte of vreemde opslag (7 sleutels x 11 varianten x 7 pagina's), opslag vol of geblokkeerd, 20 ongeldige adressen: nooit een fout of lege pagina |
+| `locatie-verwijderen.test.js` | Locatie delen: project verwijderen zonder bevestigingsvraag, met Ongedaan maken (ook in de gesynchroniseerde repo) |
 | `behoud.test.js` | Alleen kijken wijzigt geen gegevens (byte voor byte), oude formaten van logboek en route, foto's blijven na herladen en wisselen van dag |
 | `sync-storing.test.js` | Synchroniseren bij storing, geen verbinding, ingetrokken token, kapot bestand; gelijktijdige wijzigingen en verwijderingen; samenvoegregels met rare gegevens |
 | `offline-bibliotheken.test.js` | Via een lokale server: alle pagina's, Leaflet en jsPDF offline; een nieuwe versie vervangt de oude kopie en de oude cache |
@@ -65,3 +66,5 @@ Staat de browser ergens anders (bijvoorbeeld in een testomgeving), zet dan `PW_C
 
 Maak een bestand dat eindigt op `.test.js`. Het wordt vanzelf meegenomen. Kijk naar `layout.test.js` voor een kort voorbeeld; `ok(waar, 'tekst')` schrijft `OK` of `FOUT`.
 | `locatie-flow.test.js` | Locatie delen: zoeken en kiezen, samenvatting, pin verplaatsen, GPS, projectlocatie, ongeldige invoer, geen internet, deelacties en indeling op zes breedtes |
+
+Op GitHub draait `.github/workflows/tests.yml` dezelfde tests bij elke pull request en bij een push naar `main`.

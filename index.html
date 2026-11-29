@@ -1249,9 +1249,26 @@
       var d = document.createElement('div'); d.className = 'proj';
       d.innerHTML = '<button class="proj-main"><b>' + esc(pl(p)) + '</b><span>' + esc(p.addr || (fmt(p.lat) + ', ' + fmt(p.lon))) + '</span></button><button class="btn sm danger" aria-label="Verwijder ' + esc(pl(p)) + '">&times;</button>';
       d.children[0].onclick = function () { loadProject(p); };
-      d.children[1].onclick = function () { if (confirm('"' + pl(p) + '" verwijderen?')) { setP(getP().filter(function (x) { return x.ts !== p.ts || x.name !== p.name || x.nr !== p.nr; })); ghDelete(p); } };
+      d.children[1].onclick = function () { deleteProject(p); };
       box.appendChild(d);
     });
+  }
+  /* verwijderen met ongedaan maken (zoals in Logboek) in plaats van een bevestigingsvraag; de verwijdering wordt direct
+     gesynchroniseerd, ongedaan maken zet het project terug met een nieuwer tijdstip zodat het de grafsteen overschrijft */
+  function sameProject(a, b) { return a.ts === b.ts && a.name === b.name && a.nr === b.nr; }
+  function deleteProject(p) {
+    var before = getP();
+    setP(before.filter(function (x) { return !sameProject(x, p); })); ghDelete(p);
+    var el = $('toast'), msg = document.createElement('span'), undo = document.createElement('button');
+    msg.textContent = '"' + pl(p) + '" verwijderd. ';
+    undo.type = 'button'; undo.className = 'btn sm'; undo.textContent = 'Ongedaan maken';
+    undo.onclick = function () {
+      var restored = Object.assign({}, p, { ts: Date.now() });
+      setP(before.map(function (x) { return sameProject(x, p) ? restored : x; })); ghProject(restored);
+      clearTimeout(toast.t); el.hidden = true;
+    };
+    el.textContent = ''; el.appendChild(msg); el.appendChild(undo); el.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 7000);
   }
   function resetAll() {
     state.lat = state.lon = null; state.near = null; clearExtras();

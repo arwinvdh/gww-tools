@@ -2,6 +2,14 @@
 
 Alle noemenswaardige wijzigingen per versie. Formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/), versies volgen [SemVer](https://semver.org/lang/nl/).
 
+## [1.28.0] - 2026-11-29
+
+Kleine verbeteringen uit de audit op flow en snelheid. Gegevensformaten, opslagsleutels en synchronisatie zijn ongewijzigd.
+
+- Locatie delen: een project verwijderen vraagt niet meer om bevestiging, maar toont een melding met "Ongedaan maken" (7 seconden). Ongedaan maken zet het project terug op dezelfde plek en overschrijft de verwijdering in de gesynchroniseerde repo.
+- Logboek: de Enter-toets op het toetsenbord toont "Klaar" in de invoervelden voor personeel, materieel, leveringen en stagnatie (Enter voegt de regel toe of bewaart de bewerking).
+- Pincode (`vault.html`): een nieuwe pincode moet minstens 8 cijfers hebben (was 6). Een bestaande `vault.json` blijft met zijn eigen pincode te ontgrendelen; de versleuteling zelf is ongewijzigd.
+
 ## [1.27.0] - 2026-11-24
 
 Logboek: snellere dagelijkse invoer, met zo min mogelijk tikken, scrollen en toetsenbord. Gegevensformaten van het logboek zijn ongewijzigd.

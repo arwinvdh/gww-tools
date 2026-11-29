@@ -16,7 +16,7 @@ const { createMock } = require('./mock-github.js');
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const BASE = 'http://127.0.0.1:' + server.address().port + '/';
   const b = await chromium.launch(launchOptions());
-  const gh = createMock(); const REPO = 'arwinvdh/locatie-data', TOKEN = 'github_pat_testtoken_0123456789', PIN = '482915';
+  const gh = createMock(); const REPO = 'arwinvdh/locatie-data', TOKEN = 'github_pat_testtoken_0123456789', PIN = '48291573';
   async function dev() {
     const ctx = await b.newContext({ viewport: { width: 1100, height: 900 } });
     await ctx.route(u => !/^(http:\/\/127\.0\.0\.1|https:\/\/api\.github\.com)/.test(u.href), r => r.abort());
@@ -26,9 +26,9 @@ const { createMock } = require('./mock-github.js');
   // 1. versleutelen
   const A = await dev(); await A.goto(BASE + 'vault.html'); await A.waitForTimeout(400);
   const fill = async (pin, pin2) => { await A.fill('#repo', REPO); await A.fill('#token', TOKEN); await A.fill('#pin', pin); await A.fill('#pin2', pin2); };
-  await fill('12345', '12345'); await A.click('#go'); await A.waitForTimeout(200);
-  ok((await A.textContent('#msg')).includes('te kort') && await A.locator('#result').isHidden(), 'te korte pincode wordt geweigerd');
-  await fill(PIN, '111111'); await A.click('#go'); await A.waitForTimeout(200);
+  await fill('1234567', '1234567'); await A.click('#go'); await A.waitForTimeout(200);
+  ok((await A.textContent('#msg')).includes('te kort') && await A.locator('#result').isHidden(), 'te korte pincode (7 cijfers) wordt geweigerd');
+  await fill(PIN, '11111111'); await A.click('#go'); await A.waitForTimeout(200);
   ok((await A.textContent('#msg')).includes('niet gelijk'), 'twee verschillende pincodes worden geweigerd');
   await fill(PIN, PIN); await A.click('#go'); await A.waitForSelector('#result:not([hidden])', { timeout: 20000 });
   const out = await A.inputValue('#out'); const j = JSON.parse(out);

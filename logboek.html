@@ -519,6 +519,7 @@
       (f.opts || f.select.map(function (o) { return { v: o, l: o }; })).forEach(function (o) { var op = document.createElement('option'); op.value = o.v; op.textContent = o.l; el.appendChild(op); });
     } else {
       el = document.createElement('input'); el.autocomplete = 'off'; el.placeholder = f.ph; if (f.num) { el.type = 'number'; el.inputMode = 'decimal'; el.step = '0.5'; el.min = '0'; }
+      el.enterKeyHint = 'done';   /* Enter voegt de regel toe (toevoegen) of bewaart (bewerken): zo staat het ook op het toetsenbord */
       if (f.mem) { el.setAttribute('list', 'dl-' + name + '-' + f.k); if (grid) { var dl = document.createElement('datalist'); dl.id = 'dl-' + name + '-' + f.k; grid.appendChild(dl); } }
     }
     el.className = 'inp' + (f.wide ? ' wide' : ''); el.id = pfx + '-' + name + '-' + f.k; el.setAttribute('aria-label', f.ph);

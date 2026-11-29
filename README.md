@@ -82,11 +82,11 @@ Eenmalig instellen:
 In plaats van op elk apparaat de token te plakken, kun je de token met een pincode versleutelen:
 
 1. Open `vault.html` (op de startpagina bij Apparaten koppelen, link **Pincode instellen of wijzigen**).
-2. Vul de reponaam, de token en een pincode in (minstens 6 cijfers, liever 8 of meer) en tik op **Versleutelen**.
+2. Vul de reponaam, de token en een pincode in (minstens 8 cijfers) en tik op **Versleutelen**.
 3. Kopieer de versleutelde tekst en zet hem als `vault.json` in de repo (naast `index.html`).
 4. Daarna staat er bij **Apparaten koppelen** een veld voor de pincode. Typ de pincode en tik op **Ontgrendelen en koppelen**.
 
-Waar je op moet letten: `vault.json` staat in een publieke repo. Iedereen kan het downloaden en proberen te ontsleutelen (AES-GCM, sleutel uit de pincode met 1.000.000 PBKDF2-rondes). Een pincode van 6 cijfers is met een snelle grafische kaart in minuten tot uren te raden, 8 cijfers of meer is praktisch niet te raden. De token geeft alleen toegang tot je ene privérepo en elke wijziging daarin is een commit die je kunt terugdraaien. Vervang je de token, verwijder dan de oude op GitHub en maak een nieuwe `vault.json`.
+Waar je op moet letten: `vault.json` staat in een publieke repo. Iedereen kan het downloaden en proberen te ontsleutelen (AES-GCM, sleutel uit de pincode met 1.000.000 PBKDF2-rondes). Een pincode van 6 cijfers is met een snelle grafische kaart in minuten tot uren te raden, 8 cijfers of meer is praktisch niet te raden; daarom accepteert `vault.html` sinds 1.28.0 geen pincode van minder dan 8 cijfers meer (een bestaande `vault.json` met een kortere pincode blijft gewoon te ontgrendelen). De token geeft alleen toegang tot je ene privérepo en elke wijziging daarin is een commit die je kunt terugdraaien. Vervang je de token, verwijder dan de oude op GitHub en maak een nieuwe `vault.json`.
 
 Wat er gebeurt:
 
@@ -174,6 +174,19 @@ In `tests/` staan automatische controles die de tools in een echte (onzichtbare)
 | jsDelivr | jsPDF (PDF-bibliotheek voor het dagrapport, versie vastgezet) |
 
 Er zijn geen trackers, cookies of accounts. Naam en telefoonnummer van de afzender blijven op het apparaat en komen alleen in het bericht en de afbeelding die je zelf verstuurt. De diensten hierboven ontvangen alleen de coördinaten, zoekopdrachten en tegelverzoeken die nodig zijn voor de kaart.
+
+## Prestatiebudget
+
+Richtwaarden voor een telefoon op 4G, zodat een trage wijziging opvalt. Dit zijn doelen, nog geen gemeten feiten.
+
+| Wat | Doel |
+|---|---|
+| Pagina opent met bewaarde kopie (offline) | binnen 1 s bruikbaar |
+| Logboek: dag openen en eerste invoer | binnen 1,5 s |
+| Tik op een knop of chip | reactie binnen 100 ms |
+| Largest Contentful Paint (Lighthouse, mobiel) | onder 2,5 s |
+
+Meten, zonder iets in de repo te zetten: serve de map lokaal (`python3 -m http.server`), draai `npx lighthouse http://127.0.0.1:8000/logboek.html --only-categories=performance,accessibility` (herhaal voor `index.html` en `start.html`) en noteer de uitkomst hier. Bij gebruik van echt Logboek-gegevens is het opslaan (`gww.log`) en synchroniseren (`data/logboek.json`) het eerst gevoelig voor groei.
 
 ## Bekende beperkingen
 
