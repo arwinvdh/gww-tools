@@ -2,6 +2,11 @@
 
 Alle noemenswaardige wijzigingen per versie. Formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/), versies volgen [SemVer](https://semver.org/lang/nl/).
 
+## [1.27.2] - 2026-12-06
+
+- Veiliger synchroniseren: een bestand in de gegevensrepo dat niet te lezen is (leeg, geen geldige JSON, of groter dan 1 MB, waarvoor GitHub geen inhoud meegeeft) telt niet meer als leeg. De sync stopt dan met een duidelijke melding en overschrijft niets. Eerder kon zo'n bestand bij de volgende synchronisatie worden vervangen door alleen de lokale gegevens.
+- Projecten en Logboek: mislukt het bewaren op het apparaat zelf (opslag vol of geblokkeerd), dan stopt de synchronisatie en staat de fout in beeld, in plaats van door te gaan alsof het gelukt was. Gegevensformaten ongewijzigd.
+
 ## [1.27.1] - 2026-12-06
 
 - Herstel: synchroniseren van Projecten en Logboek faalde ("Geen verbinding met GitHub") zodra het gegevensbestand groter werd dan ongeveer 64 kB, omdat de browser dan `fetch` met `keepalive` weigert. Dat wordt nu alleen nog voor kleine verzoeken gebruikt. Gegevensformaten ongewijzigd.

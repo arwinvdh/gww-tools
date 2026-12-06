@@ -46,6 +46,7 @@
 
   function errorText(e) {
     var s = e && e.status;
+    if (e && e.unreadable) return e.message + ' Er is niets overschreven. Controleer het bestand in de repo, of vraag hulp.';
     if (s === 401) return 'De token is ongeldig of verlopen. Maak een nieuwe token en verbind opnieuw.';
     if (s === 403) return 'De token mag deze repo niet lezen of schrijven. Geef hem bij Repository permissions het recht Contents: Read and write.';
     if (s === 404) return 'Repo niet gevonden. Controleer de naam en of de token deze repo mag gebruiken.';
@@ -99,8 +100,14 @@
         var c = cfg();
         return api('GET', '/repos/' + c.repo + '/contents/' + path, null, c);
       }).then(function (j) {
-        var data = {}; try { data = JSON.parse(b64dec(j.content)); } catch (e) { /* onleesbaar bestand telt als leeg */ }
-        return { docs: (data && data.docs && typeof data.docs === 'object') ? data.docs : {}, sha: j.sha };
+        /* Een bestand dat bestaat maar niet te lezen is (leeg, geen JSON, of boven 1 MB waar de contents-API geen inhoud
+           meegeeft) telt NIET als leeg: dan zou de volgende schrijfactie de gegevens in de repo overschrijven (HB-01). */
+        var data = null;
+        try { data = JSON.parse(b64dec(j.content)); } catch (e) { data = null; }
+        if (!data || !data.docs || typeof data.docs !== 'object' || Array.isArray(data.docs)) {
+          var bad = new Error('Het bestand ' + path + ' in de repo is niet te lezen' + (j.size > 1000000 ? ' (groter dan 1 MB)' : '') + '.'); bad.unreadable = true; throw bad;
+        }
+        return { docs: data.docs, sha: j.sha };
       }, function (e) {
         if (e.status === 404) return { docs: {}, sha: null };
         throw e;
@@ -371,7 +378,7 @@
   window.GhSync = {
     getConfig: getConfig, create: create, connect: connect, disconnect: disconnect,
     vaultSeal: vaultSeal, vaultOpen: vaultOpen, unlock: unlock,
-    mountSettings: mountSettings, onStatus: onStatus, notice: notice, errorText: errorText, makeLink: makeLink,
+    mountSettings: mountSettings, onStatus: onStatus, reportError: function (msg) { setStatus('fout', msg); }, notice: notice, errorText: errorText, makeLink: makeLink,
     syncNow: null
   };
 })();
