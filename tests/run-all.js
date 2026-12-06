@@ -1,11 +1,12 @@
 // Draait alle tests (een paar tegelijk) en toont aan het eind wat er mis is.
 // Elk testbestand heeft een eigen browser en poort 0 (vrije poort), dus ze hinderen elkaar niet.
+// Standaard 2 tegelijk: bij 4 tegelijk verloor Chromium bij een herlading soms de localStorage van file:// (logboek-dag faalde dan willekeurig).
 // Zet TEST_PARALLEL=<aantal> om het aantal tegelijk te wijzigen; TEST_PARALLEL=1 draait ze na elkaar (handig bij het opsporen van een vreemde fout).
 const { spawn } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const files = fs.readdirSync(__dirname).filter(f => f.endsWith('.test.js')).sort();
-const slots = Math.max(1, +process.env.TEST_PARALLEL || Math.min(4, os.cpus().length));
+const slots = Math.max(1, +process.env.TEST_PARALLEL || Math.min(2, os.cpus().length));
 
 function run(f) {
   return new Promise((resolve) => {
