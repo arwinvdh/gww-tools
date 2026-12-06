@@ -1,7 +1,8 @@
 # GWW Tools
 
 Statische webapp-suite voor de GWW-uitvoering (Locatie delen, Route, Projecten, Logboek). Eén HTML-bestand per tool plus `shared.css`, geen build, geen framework, geen eigen backend.
-Hoe het werkt (tools, synchroniseren, pincode, uitrollen, opslagsleutels, checklist nieuwe tool): `README.md`. Lees dat eerst; geen tweede handboek hier.
+Hoe het werkt (tools, synchroniseren, pincode, uitrollen, opslagsleutels, checklist nieuwe tool): `README.md`. Lees dat eerst, gericht (kopjes, zoeken); geen tweede handboek hier.
+Stand en overdracht: `VOORTGANG.md` (open punten met ID, teststatus, volgende actie).
 Vormgeving: `DESIGN.md` (lees vóór elke wijziging aan de vormgeving). Tests: `tests/README.md`.
 Projectrichting: `visie.html` bevat uitgangspunten én onbevestigde voorstellen. Een voorstel is geen eis; vraag bij twijfel om bevestiging.
 
@@ -13,6 +14,13 @@ Er is geen build en geen lint; de tests zijn de controle.
 - Resultaat: een geslaagde controle begint met `OK`, een mislukte met `FOUT`. Zoek daarop, niet op "FAIL".
 - Draai de tests die bij je wijziging horen. Bij gedeelde code (`shared.css`, `sync.js`, `sw.js`) de hele suite.
 - Bekende uitzonderingen: `robuust.test.js` duurt ~230 s (grens in `run-all.js` is 240 s; draai hem los als hij faalt) en `route-stops.test.js` is af en toe onbetrouwbaar.
+
+## Sessies en lezen
+- Eén afgebakende taak per sessie. Begin een nieuwe sessie bij een nieuw doel, na een afgerond pakket, na een vastgelopen aanpak en zodra de context is samengevat.
+- Een nieuwe sessie leest `CLAUDE.md` en `VOORTGANG.md`, daarna alleen wat de taak vraagt. Werk `VOORTGANG.md` bij vóór je afsluit: stand, commit, teststatus, open punten, volgende actie.
+- Grote bestanden (`logboek.html` ca. 145 kB, `index.html`, `route.html`, `CHANGELOG.md`) lees je niet in één keer: zoek met `grep` en lees een regelbereik.
+- Modelkeuze: een zwaar model voor wijzigingen aan opslag, synchronisatie en gegevensformaten; een snel model voor tekst, kleine aanpassingen en zoekwerk. Subagents alleen voor echt onafhankelijk werk.
+- Loopt een pakket veel groter uit dan gedacht, of mislukt dezelfde aanpak twee keer: stop, meld het en stel een kleinere stap voor.
 
 ## Structuur
 - Pagina's in de hoofdmap: `index.html` (Locatie delen), `route.html`, `projecten.html`, `logboek.html`, `start.html`, `vault.html`, `visie.html`.
