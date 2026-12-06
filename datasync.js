@@ -53,8 +53,8 @@
     Object.keys(t).forEach(function (key) {
       if (key.indexOf(col.prefix) === 0 && !seen[key] && !local[key]) pushes.push({ key: key, doc: { __del: true, t: t[key] } });
     });
-    if (changed) writeArr(col.ls, Object.keys(local).map(function (k) { return local[k]; }));
-    return { changed: changed, tombs: t, pushes: pushes };
+    var saved = !changed || writeArr(col.ls, Object.keys(local).map(function (k) { return local[k]; }));
+    return { changed: changed && saved, saved: saved, tombs: t, pushes: pushes };
   }
 
   var adapters = {}, running = null, again = false, timer = null, listeners = [];
@@ -64,6 +64,8 @@
     var a = adapter(name), col = COLS[name];
     return a.pull().then(function () { return a.entries(col.prefix); }).then(function (remote) {
       var r = reconcile(name, remote);
+      /* lokaal opslaan mislukt (vol of geblokkeerd): niets doorzetten naar de repo en de fout tonen, anders lijkt het gelukt */
+      if (!r.saved) { window.GhSync.reportError('Opslaan op dit apparaat is mislukt (opslag vol?). Er is niets verloren in de repo.'); throw new Error('lokaal opslaan mislukt'); }
       saveTombs(r.tombs);
       return Promise.all(r.pushes.map(function (p) { return a.doc(p.key).set(p.doc); })).then(function () { return a.flush(); }).then(function () { return r.changed; });
     });
