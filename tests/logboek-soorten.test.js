@@ -107,7 +107,8 @@ const iso = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0
 
   // --- rapporten per soort ---
   if (have) {
-    const R5 = iso(new Date(dd.getFullYear(), dd.getMonth(), dd.getDate() - 5, 12));
+    // dinsdag van de vorige week: zo valt de rapportdag nooit in dezelfde week als vandaag (en dus niet samen met de regels van vandaag in één weekrapport)
+    const R5 = iso(new Date(dd.getFullYear(), dd.getMonth(), dd.getDate() - ((dd.getDay() + 6) % 7) - 6, 12));
     await p.goto(ROOT + 'logboek.html#/p/p1/' + TODAY); await p.waitForTimeout(400);
     await p.evaluate(([R5]) => { const l = JSON.parse(localStorage.getItem('gww.log')); l.push({ v: 1, id: 'rap', projectId: 'p1', date: R5, work: '• Eerste punt met een lange regel die op een nieuwe regel moet doorlopen en dan netjes inspringt\n• Tweede punt', other: '', equipment: [], crew: [{ kind: 'eigen', partner: '', count: 4, hours: 8 }, { kind: 'inhuur', partner: 'Randstad Uitzend', count: 2, hours: 8 }, { kind: 'onderaannemer', partner: 'Bouwpartner BV', count: 3, hours: 6 }, { partner: 'Oud Bouwbedrijf BV', count: 1, hours: 8 }],
       machines: [{ kind: 'eigen', item: 'Dumper 20 ton', partner: '', hours: 6 }, { kind: 'inhuur', item: 'Kraan 40 ton', partner: 'Kraanverhuur Zuid', hours: 2, unit: 'd' }], deliveries: [{ what: 'Beton', supplier: 'Betoncentrale Noord', qty: '8 m3', bon: '77' }], stagnation: [], created: 1, modified: 99 }); localStorage.setItem('gww.log', JSON.stringify(l)); }, [R5]);
@@ -120,7 +121,7 @@ const iso = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0
     ok(/Beton · Betoncentrale Noord · 8 m3 · bon 77/.test(t1), 'dagrapport: levering met leverancier');
     ok(/•\s+Eerste punt met een lange regel/.test(t1) && /•\s+Tweede punt/.test(t1), 'dagrapport: werkzaamheden als opsomming met punten');
     await p.goto(ROOT + 'logboek.html#/p/p1'); await p.waitForTimeout(400); await p.click('#weekBtn'); await p.waitForTimeout(300);
-    for (let i = 0; i < 2 && await p.isDisabled('#wmake'); i++) { await p.click('#wprev'); await p.waitForTimeout(200); }   // de dag van 5 dagen geleden kan in de vorige week liggen
+    await p.click('#wprev'); await p.waitForTimeout(200);   // het weekvenster opent op de huidige week; de rapportdag ligt in de vorige
     const [d2] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.click('#wmake')]); const f2 = path.join(tmp, 'week.pdf'); await d2.saveAs(f2);
     const t2 = execSync('pdftotext -layout ' + f2 + ' -').toString();
     ok(/Personeel – eigen/.test(t2) && /Personeel – onderaannemers/.test(t2) && /Materieel – gehuurd/.test(t2) && /2 dagen gerekend/.test(t2) && !/\(partners\)/.test(t2), 'weekrapport: per soort, per dag gerekend materieel apart van de uren, geen partners meer');
