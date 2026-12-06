@@ -2,6 +2,10 @@
 
 Alle noemenswaardige wijzigingen per versie. Formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/), versies volgen [SemVer](https://semver.org/lang/nl/).
 
+## [1.27.1] - 2026-12-06
+
+- Herstel: synchroniseren van Projecten en Logboek faalde ("Geen verbinding met GitHub") zodra het gegevensbestand groter werd dan ongeveer 64 kB, omdat de browser dan `fetch` met `keepalive` weigert. Dat wordt nu alleen nog voor kleine verzoeken gebruikt. Gegevensformaten ongewijzigd.
+
 ## [1.27.0] - 2026-11-24
 
 Logboek: snellere dagelijkse invoer, met zo min mogelijk tikken, scrollen en toetsenbord. Gegevensformaten van het logboek zijn ongewijzigd.
