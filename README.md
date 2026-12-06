@@ -53,6 +53,7 @@ start.webmanifest       installatiegegevens van de startpagina
 sw.js                   service worker: opent de tools ook zonder of met slecht bereik
 version.js              het appversienummer (APP_VERSION), enige bron
 CHANGELOG.md            wijzigingen per versie
+VOORTGANG.md            stand, open punten en volgende actie (overdracht tussen sessies)
 sync.js                 synchroniseren tussen apparaten via een eigen privérepo (gedeeld door beide tools)
 shared.css              gedeelde stijl (kleuren, ontwerpwaarden als variabelen, knoppen, velden, kaarten, kopband)
 DESIGN.md              ontwerpafspraken: variabelen, gedeelde onderdelen en regels voor wijzigingen
@@ -111,6 +112,18 @@ Goed om te weten:
 6. Op een telefoon: sluit de app helemaal en open hem opnieuw. Bij een nieuw icoon moet je de app van het beginscherm verwijderen en opnieuw toevoegen.
 
 De tools bestaan alleen als deze website. Er is geen aparte Claude-versie meer.
+
+### Controleren na het uitrollen en terugdraaien
+
+Na het samenvoegen, als Pages klaar is (ongeveer een minuut):
+
+1. Open `start.html` op de live site en controleer het versienummer in het tandwiel (sluit de app helemaal en open hem opnieuw als het oude nummer blijft staan).
+2. Open Locatie delen, Route en Logboek; er staat geen foutmelding onderin.
+3. Is synchroniseren gekoppeld: de status op de startpagina is "Gesynchroniseerd".
+
+Terugdraaien: maak met de knop **Revert** op de samengevoegde pull request een nieuwe pull request. Dat is een nieuwe release: nieuw versienummer in `version.js` (een nummer wordt nooit hergebruikt), een sectie in `CHANGELOG.md` en een hoger `CACHE` in `sw.js`, anders houden telefoons de bewaarde kopie. Gegevens in de browseropslag en in de syncrepo keren door een revert niet terug: maak daarom vóór een wijziging aan opslag, synchronisatie of gegevensformaat een back-up van het logboek (onderaan het overzicht). Een bestand in de syncrepo zelf is te herstellen uit de commitgeschiedenis van die privérepo.
+
+Herstelpunten: de eigenaar zet na controle de tag `vX.Y.Z` op de samengevoegde commit. Tot nu toe zijn er geen tags gemaakt; de tag `v1.27.0` hoort bij commit `bbd73df` (samenvoeging van PR 33) en wacht op akkoord van de eigenaar.
 
 ### Releaseregels
 

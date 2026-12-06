@@ -3,3 +3,12 @@
 Thumbs.db
 *.swp
 node_modules/
+
+# back-ups en exports van de gebruiker (bevatten personeel en projecten; de repo is publiek)
+gww-logboek-backup-*.json
+*backup*.json
+*.backup
+
+# lokale geheimen
+.env
+.env.*
