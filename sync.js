@@ -59,7 +59,11 @@
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
     var headers = { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
     if (body) headers['Content-Type'] = 'application/json';
-    return fetch(API + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', keepalive: Boolean(keepalive), signal: ctl ? ctl.signal : undefined })
+    var json = body ? JSON.stringify(body) : undefined;
+    /* keepalive (overleeft het sluiten van de pagina) mag de browser niet toestaan boven 64 kB: zo'n verzoek
+       faalt dan direct. Daarom alleen voor kleine bodies; grote gaan als gewoon verzoek (HB-15). */
+    var useKeepalive = Boolean(keepalive) && (!json || json.length < 60000);
+    return fetch(API + path, { method: method, headers: headers, body: json, cache: 'no-store', keepalive: useKeepalive, signal: ctl ? ctl.signal : undefined })
       .then(function (r) {
         return r.json().catch(function () { return null; }).then(function (j) {
           if (!r.ok) { var err = new Error((j && j.message) || ('HTTP ' + r.status)); err.status = r.status; throw err; }
