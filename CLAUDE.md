@@ -52,6 +52,6 @@ Er is geen build en geen lint; de tests zijn de controle.
 
 ## Git
 - Commits volgens Conventional Commits: Engelse type (`feat`, `fix`, `docs`, `test`, `chore`, `refactor`), Nederlandse omschrijving, bijvoorbeeld `fix(sw): beperk cacheopruiming tot de eigen app`.
-- Korte taakbranches met een beschrijvende naam, geen projectnaam en geen branch per tool. Wijzigingen gaan via een pull request naar `main`; niet rechtstreeks pushen. Voeg zelf samen als de tests groen zijn.
-- Na een bouwopdracht doe je zelf het git-werk (committen, pushen, pull request, samenvoegen) zonder te vragen; meld alleen het nieuwe versienummer en wat er veranderd is. Uitzondering: zegt de opdracht dat je eerst moet laten beoordelen, dan wacht je op akkoord.
+- Korte taakbranches met een beschrijvende naam, geen projectnaam en geen branch per tool. Wijzigingen gaan via een pull request naar `main`; niet rechtstreeks pushen. Een merge naar `main` is een live uitrol (GitHub Pages). Voeg dus alleen samen na akkoord van de eigenaar, of als de eigenaar expliciet opdracht heeft gegeven zelfstandig door te werken; altijd pas met groene tests (lokaal of in CI).
+- Na een bouwopdracht doe je zelf het git-werk (committen, pushen, pull request) zonder te vragen; samenvoegen volgt de regel hierboven. Meld het nieuwe versienummer en wat er veranderd is. Zegt de opdracht dat je eerst moet laten beoordelen, dan wacht je op akkoord.
 - Maak geen tag (`vX.Y.Z`) zonder opdracht van de eigenaar.
