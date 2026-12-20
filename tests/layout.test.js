@@ -70,6 +70,12 @@ const { devices } = require('playwright');
   // meten in de pagina zelf na de animatie: een wachttijd vanuit de test kan onder belasting te lang duren, en dan is de melding al weg
   const c = await p.evaluate(() => new Promise(res => setTimeout(() => { const r = document.getElementById('toast').getBoundingClientRect(); res([Math.round(r.left + r.width / 2), Math.round(innerWidth / 2)]); }, 450)));
   ok(Math.abs(c[0] - c[1]) <= 2, 'melding staat gecentreerd (' + c.join(' vs ') + ')');
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('geweigerd')) } }));
+  await p.click('#copy');
+  await p.waitForFunction(() => /Kopiëren niet gelukt/.test(document.getElementById('toast').textContent));
+  await p.evaluate(() => window.dispatchEvent(new ErrorEvent('error', { message: 'tweede test' })));
+  await p.waitForTimeout(2500);
+  ok(await p.isVisible('#toast') && /Er ging iets mis/.test(await p.textContent('#toast')), 'foutmelding blijft zichtbaar als een eerdere melding zou verdwijnen');
   await p.context().close();
   // weinig beweging: bezig-knop blijft leesbaar en geen soepel scrollen
   const ctx = await b.newContext({ ...require('playwright').devices['iPhone 13'], reducedMotion: 'reduce' });

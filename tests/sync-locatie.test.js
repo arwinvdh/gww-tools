@@ -5,7 +5,7 @@ const { createMock } = require('./mock-github.js');
   const gh = createMock();
   const REPO = 'arwinvdh/locatie-data', TOKEN = 'github_pat_testtoken_0123456789';
   async function device(name) {
-    const ctx = await b.newContext({ viewport: { width: 1100, height: 900 } });
+    const ctx = await b.newContext({ viewport: { width: 1100, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('dialog', d => d.accept());
     await ctx.route(u => !/^(file:|https:\/\/api\.github\.com)/.test(u.href), r => r.abort());
     await ctx.route('**/leaflet.min.*', r => r.fulfill({ path: r.request().url().endsWith('.js') ? LEAFLET_JS : LEAFLET_CSS }));

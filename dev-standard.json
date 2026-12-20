@@ -1,0 +1,27 @@
+{
+  "adapters": [
+    "claude",
+    "copilot"
+  ],
+  "extensions": [
+    "web"
+  ],
+  "paths": {
+    "architecture": "docs/projectbasis.md",
+    "baseline": "README.md",
+    "instructions": "AGENTS.md",
+    "operations": "README.md",
+    "product": "README.md",
+    "protection": "docs/projectbasis.md",
+    "readme": "README.md",
+    "status": "VOORTGANG.md"
+  },
+  "profile": "L3",
+  "projectName": "GWW Tools",
+  "standardRef": {
+    "revision": "sha256:2b4027b8375bf16dfe5677230320ae701b06f1c3b168e6be3c49dd8cb1b3787d",
+    "source": "/Users/arwinvdh/Documents/Codex/2026-12-20/new-chat/ai-software-development-standard"
+  },
+  "standardVersion": "0.2.0-draft",
+  "templateVersion": null
+}

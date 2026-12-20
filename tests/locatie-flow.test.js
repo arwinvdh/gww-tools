@@ -71,7 +71,21 @@ const json = (r, body) => r.fulfill({ status: 200, contentType: 'application/jso
   ok(d1 && /\.jpg$/.test(d1.suggestedFilename()), 'delen: Bewaar afbeelding geeft een .jpg (' + (d1 && d1.suggestedFilename()) + ')');
   await p.waitForTimeout(500);
   const [d2] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }).catch(() => null), p.click('#img')]);
+  await p.waitForFunction(() => /Afbeelding opgeslagen/.test(document.getElementById('toast').textContent));
   ok(d2 && /\.jpg$/.test(d2.suggestedFilename()) && /Afbeelding opgeslagen/.test(await p.textContent('#toast').catch(() => '')), 'delen: Deel afbeelding (zonder deelmenu) slaat de afbeelding op en kopieert het bericht');
+  await p.evaluate(() => {
+    window.__unhandled = [];
+    window.addEventListener('unhandledrejection', e => window.__unhandled.push(e.reason && e.reason.message));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('geweigerd')) } });
+  });
+  await p.click('#copy'); await p.waitForTimeout(300);
+  ok(/kopieer het bericht handmatig/i.test(await p.textContent('#toast')) && await p.evaluate(() => window.__unhandled.length === 0), 'delen: geweigerde klembordtoegang geeft een handmatige optie zonder onbehandelde fout');
+  const [d3] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }).catch(() => null), p.click('#img')]);
+  await p.waitForTimeout(300);
+  ok(d3 && /afbeelding opgeslagen.*kopieer het bericht handmatig/i.test(await p.textContent('#toast')) && await p.evaluate(() => window.__unhandled.length === 0), 'delen: afbeelding blijft opgeslagen bij geweigerd kopiëren en de melding is duidelijk');
+  await p.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }); document.execCommand = () => false; });
+  await p.click('#copy'); await p.waitForTimeout(300);
+  ok(/kopieer het bericht handmatig/i.test(await p.textContent('#toast')), 'delen: mislukte oudere kopieermethode meldt geen succes');
   await p.context().close();
 
   // --- projectlocatie overnemen (#gp): coördinaten blijven exact ---

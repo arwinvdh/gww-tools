@@ -1,6 +1,6 @@
 # GWW Tools
 
-Twee kleine webtools voor dagelijks gebruik op de telefoon en de computer. Ze draaien volledig in de browser, hebben geen account of server nodig en zijn te installeren op het beginscherm.
+Een suite webtools voor dagelijks gebruik in de GWW-uitvoering, op telefoon en computer. Ze draaien in de browser, hebben geen eigen server nodig en zijn te installeren op het beginscherm. Synchronisatie tussen apparaten is optioneel en gebruikt een eigen privérepository op GitHub.
 
 | Tool | Adres | Wat het doet |
 |---|---|---|
@@ -11,6 +11,10 @@ Twee kleine webtools voor dagelijks gebruik op de telefoon en de computer. Ze dr
 | **Logboek** | https://arwinvdh.github.io/gww-tools/logboek.html | In drie lagen: projecten, de dagen van een project en één dag met weer, werkzaamheden, personeel en materieel (eigen, externe inhuur of onderaannemer; materieel per uur of per dag), stagnatie, leveringen, meerwerk, veiligheid, overig en foto's met stempel. Bewaart vanzelf (met het tijdstip van de laatste bewaring); aantal en uren pas je in de regel zelf aan, Zelfde als vorige dag neemt personeel en materieel over met Ongedaan maken, en de samenvatting per sectie toont wat is ingevuld. Een back-up van logboek en projecten (zonder foto's) maak en zet je terug onderaan het overzicht. Maakt het dagrapport en het weekrapport (maandag t/m zondag, met totalen per partner en optioneel foto's) als PDF. Werkzaamheden noteer je als opsomming. Snelle invoer: bekende regels van het project komen als voorstel boven het formulier (één tik; aantallen en uren zijn dan "eerder gebruikt" tot je ze controleert), aantallen met min en plus, uren via snelkeuzes, uren voor alle regels tegelijk, regels bewerken, verwijderen met ongedaan maken, werkzaamheden kiezen zonder toetsenbord en selectief overnemen uit een eerdere dag. Wat je half intikt blijft als concept bewaard. |
 | **Visie en fundament** | https://arwinvdh.github.io/gww-tools/visie.html | Werkdocument over het fundament voor het logboek en een eventuele uitrol. |
 
+## Projectafspraken
+
+Het risicoprofiel is L3 vanwege mogelijk gevoelige gegevens en moeilijk herstelbaar verlies. De technische hoofdlijnen en beschermingsgrenzen staan in [docs/projectbasis.md](docs/projectbasis.md). Actuele risico's en de volgende actie staan in [VOORTGANG.md](VOORTGANG.md); AI-instructies beginnen bij [AGENTS.md](AGENTS.md). De gebruikte conceptstandaard en documentpaden staan in [dev-standard.json](dev-standard.json).
+
 ## Locatie delen
 
 - Invoer: Google Maps-link (de pin wordt uit de link gelezen, niet het kaartmidden), coördinaten, adres, plaatsnaam uit een link, tikken op de kaart of de huidige positie.
@@ -20,6 +24,7 @@ Twee kleine webtools voor dagelijks gebruik op de telefoon en de computer. Ze dr
 - Adres bij een pin zonder huisnummer: de tool zoekt het dichtstbijzijnde adres (PDOK) en kijkt hoe ver dat weg ligt. Tot 20 m staat het adres er gewoon. Tussen 20 en 100 m wordt het "Nabij ...", tenzij de pin binnen 30 m van een andere straat staat dan die van het adres: dan komt die straat in het bericht, omdat een huisnummer aan een andere straat misleidt. Verder dan 100 m komt de dichtstbijzijnde echte weg (geen fietspad of naamloos pad, binnen 500 m), en anders alleen de plaats. Onder het adresveld kies je zelf het woord: Nabij, Ter hoogte van, Tegenover of Naast, want de tool weet niet aan welke kant van de weg je staat. Typ je het adres zelf, dan blijft dat zoals je het typt. De Maps-link en de coördinaten wijzen altijd de pin zelf aan.
 - Bronvermelding: op de kaart op het scherm staat de bron in gewone namen (Beeldmateriaal Nederland voor de luchtfoto, Kadaster voor de kaart, Esri, OpenStreetMap). Op de afbeelding zelf staat bewust geen bronvermelding meer. Let op: sommige bronnen (zoals Esri en OpenStreetMap) vragen in hun voorwaarden wel om bronvermelding bij gebruik; PDOK-gegevens zijn vrij te gebruiken. Marges: tekst en labels houden minstens 36 tot 48 px afstand van de rand; bij meer locaties is de onderbalk hoger (290 px bij twee, 330 px bij drie locaties) met meer ruimte tussen de regels. Een label staat boven zijn pin, tenzij het een andere pin, een ander label, het kaartje of de balk raakt; dan komt het onder, rechts of links van zijn pin. `tests/locatie-marge.test.js` controleert dit.
 - Bericht met emoji's, adres op twee regels, optioneel aanrijden-via en melden bij aankomst, en een Maps-link (locatie of route).
+- Staat de browser kopiëren niet toe, dan meldt de app dat je het bericht handmatig kunt selecteren en kopiëren. Bij het delen van een afbeelding zonder deelmenu blijft de opgeslagen afbeelding beschikbaar.
 - Projecten worden automatisch bewaard en komen terug als suggestie. Een back-up maken en terugzetten als bestand kan ook.
 
 ## Route knijperwagen
