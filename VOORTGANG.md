@@ -8,6 +8,7 @@ Eén plek voor de actuele stand. Een nieuwe sessie leest `CLAUDE.md` en dit best
 - Eerste voor- en nameting 2026-12-20 in dezelfde bronkopie met synthetische gegevens, nagebootste GitHub, Node 26.15.0, Playwright 1.65.1 en aanwezige Chromium 160: `behoud`, `logboek-backup`, `sync-onleesbaar`, `offline-bibliotheken` en `pincode` beide keren geslaagd. `flows-zonder-fouten` gaf beide keren één FOUT: klembordschrijven werd geweigerd. Deze fout is daarna opgelost; zie AD-01.
 - Na oplossing van de klembordfout en een meldingstimer: volledige suite 2026-12-20 met Node 26.15.0, Playwright 1.65.1 en bijpassende Chromium 159: 45 testbestanden, `Alles goed`. Eerst ontbraken de PDF-hulpmiddelen; na installatie van Poppler 26.12.0 zijn `pdf-tekens.test.js` en `logboek-soorten.test.js` afzonderlijk opnieuw gedraaid, inclusief PDF-inhoud en rapportregels: alle controles geslaagd. De oudere volledige uitslag hieronder blijft historie.
 - Structuurcontroles van de standaard (`check . --mode init` en `check . --mode ready`) geslaagd voor L3. Dit bewijst geen gebruikerswerking, beveiliging, herstel van productiegegevens of praktijkacceptatie.
+- De eigenaar heeft op 2026-12-20 opdracht gegeven PR 42 zonder onafhankelijke review samen te voegen. Dit is een bewuste afwijking van de L3-revieweis; praktijkacceptatie van de standaard is niet aangetoond.
 - Bronherstel naar een kopie beproefd voor `index.html` en `sync.js`; back-up en terugzetten van synthetische project- en logboekgegevens zijn getest. Foto's zitten niet in die back-up; herstel van productiegegevens is niet getest.
 - Eerdere volledige suite 2026-12-06 (`PW_CHROMIUM=/opt/pw-browsers/chromium npm test`): 43 bestanden, 753 OK, 1 FOUT in `logboek-soorten.test.js`; los gedraaid faalde daar een andere controle (weekrapport). Zie HB-03. Deze historische uitkomst bewijst niet dat de huidige versie slaagt.
 - Niet gecontroleerd: echte iPhone/Safari, echte GitHub-koppeling, live site, pincode op een echt apparaat.
@@ -36,10 +37,10 @@ HB-punten komen uit de handboek-audit van 2026-12-06; AD-punten uit de standaard
 | HB-14 | laag | Manuren op twee plekken berekend (`logboek.html` rond regel 355 en 1572) | agent | open | - |
 | AD-01 | middel | Geweigerde klembordtoegang gaf onbehandelde fouten en kon een onjuiste succesmelding geven | agent | opgelost in 1.27.3; gerichte tests en suite geslaagd | uitgevoerd |
 | AD-02 | middel | Risicoprofiel bij mogelijk gevoelige gegevens of moeilijk herstelbaar verlies | eigenaar | L3 bevestigd door eigenaar | uitvoeren |
-| AD-03 | middel | Onafhankelijke review en praktijkacceptatie van de standaardadoptie zijn nog niet uitgevoerd | eigenaar | open | - |
+| AD-03 | middel | Onafhankelijke review en praktijkacceptatie van de standaardadoptie zijn niet uitgevoerd | eigenaar | open; publicatie wijkt op opdracht van de eigenaar af van de L3-revieweis | afwijken voor publicatie |
 | AD-04 | middel | PDF-inhouds- en rapportcontroles ontbraken door ontbrekende PDF-hulpmiddelen | agent | na installatie van Poppler afzonderlijk uitgevoerd en geslaagd | uitgevoerd |
 
 Uit de memo van het logboek, nog open: `datasync.js` merkt een mislukte lokale schrijfactie niet (bespreken, valt onder HB-01); "Eerder gebruikt"-markering synchroniseert niet; verwijderknop op 320 px op een eigen regel; `route-stops.test.js` af en toe onbetrouwbaar.
 
 ## Volgende actie
-AD-03 organiseren vóór adoptieacceptatie. Daarnaast HB-02 door de eigenaar laten beoordelen en HB-03 onderzoeken.
+AD-03 blijft open voor praktijkacceptatie van de standaard. Daarnaast HB-02 door de eigenaar laten beoordelen en HB-03 onderzoeken.
