@@ -12,10 +12,11 @@
     "instructions": "AGENTS.md",
     "operations": "README.md",
     "product": "README.md",
+    "protection": "docs/projectbasis.md",
     "readme": "README.md",
     "status": "VOORTGANG.md"
   },
-  "profile": "L2",
+  "profile": "L3",
   "projectName": "GWW Tools",
   "standardRef": {
     "revision": "sha256:2b4027b8375bf16dfe5677230320ae701b06f1c3b168e6be3c49dd8cb1b3787d",

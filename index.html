@@ -307,7 +307,7 @@
     document.body.insertBefore(wn, document.body.firstChild); return;
   }
   var lastErr = '';
-  function showErr(m) { m = String(m || '').slice(0, 140); if (!m || m === lastErr || /^Script error/i.test(m) || /ResizeObserver/i.test(m)) return; lastErr = m; try { console.error(m); } catch (x) {} var t = document.getElementById('toast'); if (t) { t.textContent = 'Er ging iets mis. Probeer het opnieuw of ververs de pagina.'; t.hidden = false; setTimeout(function () { t.hidden = true; lastErr = ''; }, 8000); } }
+  function showErr(m) { m = String(m || '').slice(0, 140); if (!m || m === lastErr || /^Script error/i.test(m) || /ResizeObserver/i.test(m)) return; lastErr = m; try { console.error(m); } catch (x) {} var t = document.getElementById('toast'); if (t) { t.textContent = 'Er ging iets mis. Probeer het opnieuw of ververs de pagina.'; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; lastErr = ''; }, 8000); } }
   window.addEventListener('error', function (e) { showErr(e.message); });
   window.addEventListener('unhandledrejection', function (e) { showErr(e.reason && e.reason.message || e.reason); });
   var LS = { draft: 'locdelen.draft', projects: 'locdelen.projects', base: 'locdelen.base', range: 'locdelen.range', share: 'locdelen.share' };
@@ -324,7 +324,7 @@
   function loadOpts() { var o = {}; Object.keys(OPT_DEF).forEach(function (k) { o[k] = lsGet('locdelen.opt.' + k, String(OPT_DEF[k])) === '1'; }); return o; }
 
   /* ---------- helpers ---------- */
-  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2200); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); lastErr = ''; toast.t = setTimeout(function () { el.hidden = true; }, 2200); }
   function setStatus(t, cls) { var s = $('status'); s.textContent = t; s.className = 'hint' + (cls ? ' ' + cls : ''); }
   function fmt(n) { return (+n).toFixed(6).replace(/0+$/, '').replace(/\.$/, ''); }
   function validLL(a, b) { return isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180; }
@@ -857,9 +857,15 @@
   }
 
   function copyText(t) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
-    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {} ta.remove(); return Promise.resolve();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      var copied = document.execCommand('copy'); ta.remove();
+      return copied ? Promise.resolve() : Promise.reject(new Error('Kopiëren mislukt'));
+    } catch (e) {
+      if (ta) ta.remove();
+      return Promise.reject(e);
+    }
   }
 
   /* ---------- afbeelding ---------- */
@@ -1159,7 +1165,8 @@
   }
   function fallbackSave(blob, name, msg, text) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 15000);
-    copyText(msg); saveProject(true); toast(text);
+    var copied = copyText(msg); saveProject(true);
+    copied.then(function () { toast(text); }, function () { toast(text.replace('bericht gekopieerd', 'kopieer het bericht handmatig')); });
   }
   var warned = '';
   function fileBase() { return (label() || 'locatie').replace(/[^\w\-]+/g, '_'); }
@@ -1401,7 +1408,7 @@
     [].forEach.call($('range').children, function (b) { b.setAttribute('aria-pressed', b.dataset.r === r ? 'true' : 'false'); });
   };
   [].forEach.call($('range').children, function (b) { b.setAttribute('aria-pressed', +b.dataset.r === state.range ? 'true' : 'false'); });
-  $('copy').onclick = function () { copyText(message()).then(function () { afterSend('Gekopieerd'); }); };
+  $('copy').onclick = function () { copyText(message()).then(function () { afterSend('Gekopieerd'); }, function () { toast('Kopiëren niet gelukt. Selecteer en kopieer het bericht handmatig.'); }); };
   $('wa').onclick = function () { window.open('https://wa.me/?text=' + encodeURIComponent(message()), '_blank'); saveProject(true); };
   $('img').onclick = shareImage;
   $('dl').onclick = downloadImage;

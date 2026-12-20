@@ -11,6 +11,8 @@ npm install
 npx playwright install chromium
 ```
 
+Voor de inhoudscontrole van PDF-rapporten zijn ook `pdftotext` en `pdfinfo` van Poppler nodig. Zonder deze programma's slaan de tests die controles over, ook als de suite verder "Alles goed" meldt.
+
 ## Draaien
 
 ```

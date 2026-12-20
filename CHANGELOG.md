@@ -2,6 +2,11 @@
 
 Alle noemenswaardige wijzigingen per versie. Formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/), versies volgen [SemVer](https://semver.org/lang/nl/).
 
+## [1.27.3] - 2026-12-20
+
+- Locatie delen: als toegang tot het klembord wordt geweigerd, staat er een duidelijke aanwijzing om het bericht handmatig te kopiëren. Een gedownloade afbeelding blijft behouden en krijgt geen onjuiste melding dat het bericht is gekopieerd.
+- Een foutmelding in Locatie delen verdwijnt niet meer voortijdig door de timer van een eerdere melding.
+
 ## [1.27.2] - 2026-12-06
 
 - Veiliger synchroniseren: een bestand in de gegevensrepo dat niet te lezen is (leeg, geen geldige JSON, of groter dan 1 MB, waarvoor GitHub geen inhoud meegeeft) telt niet meer als leeg. De sync stopt dan met een duidelijke melding en overschrijft niets. Eerder kon zo'n bestand bij de volgende synchronisatie worden vervangen door alleen de lokale gegevens.
