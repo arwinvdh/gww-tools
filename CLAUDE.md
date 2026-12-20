@@ -1,5 +1,7 @@
 # GWW Tools
 
+De centrale ingang voor AI-instructies is [AGENTS.md](AGENTS.md); dit bestand bevat de projectspecifieke afspraken.
+
 Statische webapp-suite voor de GWW-uitvoering (Locatie delen, Route, Projecten, Logboek). Eén HTML-bestand per tool plus `shared.css`, geen build, geen framework, geen eigen backend.
 Hoe het werkt (tools, synchroniseren, pincode, uitrollen, opslagsleutels, checklist nieuwe tool): `README.md`. Lees dat eerst, gericht (kopjes, zoeken); geen tweede handboek hier.
 Stand en overdracht: `VOORTGANG.md` (open punten met ID, teststatus, volgende actie).

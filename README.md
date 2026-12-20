@@ -1,6 +1,6 @@
 # GWW Tools
 
-Twee kleine webtools voor dagelijks gebruik op de telefoon en de computer. Ze draaien volledig in de browser, hebben geen account of server nodig en zijn te installeren op het beginscherm.
+Een suite webtools voor dagelijks gebruik in de GWW-uitvoering, op telefoon en computer. Ze draaien in de browser, hebben geen eigen server nodig en zijn te installeren op het beginscherm. Synchronisatie tussen apparaten is optioneel en gebruikt een eigen privérepository op GitHub.
 
 | Tool | Adres | Wat het doet |
 |---|---|---|
@@ -10,6 +10,10 @@ Twee kleine webtools voor dagelijks gebruik op de telefoon en de computer. Ze dr
 | **Projecten** | https://arwinvdh.github.io/gww-tools/projecten.html | Gedeelde projectlijst met een vast id per project en uitvoerder, telefoon en notitie; neemt de projecten uit Locatie delen over. Een project heeft een vaste locatie (huidige locatie, adres zoeken of uit Locatie delen). Vanuit een project open je Locatie delen (op de projectlocatie), Route of Logboek met dat project ingevuld (`#gp=<id>`). Een project opent in een schermvullend venster op de telefoon (adres `projecten.html#p=<id>`, zodat terug uit een tool het project weer opent). |
 | **Logboek** | https://arwinvdh.github.io/gww-tools/logboek.html | In drie lagen: projecten, de dagen van een project en één dag met weer, werkzaamheden, personeel en materieel (eigen, externe inhuur of onderaannemer; materieel per uur of per dag), stagnatie, leveringen, meerwerk, veiligheid, overig en foto's met stempel. Bewaart vanzelf (met het tijdstip van de laatste bewaring); aantal en uren pas je in de regel zelf aan, Zelfde als vorige dag neemt personeel en materieel over met Ongedaan maken, en de samenvatting per sectie toont wat is ingevuld. Een back-up van logboek en projecten (zonder foto's) maak en zet je terug onderaan het overzicht. Maakt het dagrapport en het weekrapport (maandag t/m zondag, met totalen per partner en optioneel foto's) als PDF. Werkzaamheden noteer je als opsomming. Snelle invoer: bekende regels van het project komen als voorstel boven het formulier (één tik; aantallen en uren zijn dan "eerder gebruikt" tot je ze controleert), aantallen met min en plus, uren via snelkeuzes, uren voor alle regels tegelijk, regels bewerken, verwijderen met ongedaan maken, werkzaamheden kiezen zonder toetsenbord en selectief overnemen uit een eerdere dag. Wat je half intikt blijft als concept bewaard. |
 | **Visie en fundament** | https://arwinvdh.github.io/gww-tools/visie.html | Werkdocument over het fundament voor het logboek en een eventuele uitrol. |
+
+## Projectafspraken
+
+Het voorlopige risicoprofiel is L2 vanwege blijvende opslag en externe koppelingen; bij mogelijke gevoelige gegevens of moeilijk herstel gelden extra voorzorgscontroles. De technische hoofdlijnen en grenzen staan in [docs/projectbasis.md](docs/projectbasis.md). Actuele risico's en de volgende actie staan in [VOORTGANG.md](VOORTGANG.md); AI-instructies beginnen bij [AGENTS.md](AGENTS.md). De gebruikte conceptstandaard en documentpaden staan in [dev-standard.json](dev-standard.json).
 
 ## Locatie delen
 
